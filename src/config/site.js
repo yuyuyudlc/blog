@@ -14,7 +14,15 @@ export const siteConfig = {
   nav: [
     { label: "首页", href: "/" },
     { label: "归档", href: "/archive" },
+    { label: "关于", href: "/about" },
   ],
+  about: {
+    subtitle: "写代码、折腾工具与记录日常的四叠半房间",
+    links: [
+      { label: "GitHub", href: "https://github.com/yuyuyudlc", text: "github.com/yuyuyudlc" },
+      { label: "博客源码", href: "https://github.com/yuyuyudlc/blog", text: "yuyuyudlc/blog" },
+    ],
+  },
   categories: [
     { label: "前端", slug: "frontend", numeral: "壱", mat: "one", orient: "h" },
     { label: "后端", slug: "backend", numeral: "弐", mat: "two", orient: "v" },

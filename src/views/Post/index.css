@@ -1,7 +1,35 @@
+.post-view {
+  width: min(100%, var(--measure));
+  margin-inline: auto;
+}
+
+.post-view-main {
+  min-width: 0;
+}
+
 .post-view-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
-  margin-top: 64px;
+  margin-top: 48px;
   color: var(--text-faint);
+}
+
+@media (min-width: 960px) {
+  .post-view-with-toc {
+    width: 100%;
+  }
+
+  .post-view-with-toc .article-header,
+  .post-view-with-toc .loop-nav,
+  .post-view-with-toc .comments {
+    max-width: var(--measure);
+  }
+
+  .post-view-with-toc .post-view-layout {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(180px, 1fr);
+    align-items: start;
+    gap: clamp(40px, 5vw, 72px);
+  }
 }

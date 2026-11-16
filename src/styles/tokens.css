@@ -14,9 +14,10 @@
   --text-base: 1.0625rem;
   --leading: 1.9;
 
-  /* One narrow column, generous air */
-  --measure: 36rem;
-  --wide: 1080px;
+  /* Reading measure (~40 Chinese chars / ~70 Latin chars) and outer desktop frame */
+  --measure: 44rem;
+  --container: 65rem;
+  --wide: 1040px;
   --gutter: 24px;
 
   --duration-fast: 160ms;

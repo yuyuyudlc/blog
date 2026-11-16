@@ -2,3 +2,32 @@
   display: flex;
   flex-direction: column;
 }
+
+.category-view-photos {
+  width: 100%;
+}
+
+.category-view-articles {
+  width: min(100%, var(--measure));
+  margin-inline: auto;
+}
+
+.category-view-rooms {
+  display: none;
+}
+
+@media (min-width: 880px) {
+  .category-view-articles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    align-items: start;
+    gap: 56px 72px;
+    width: 100%;
+  }
+
+  .category-view-rooms {
+    display: block;
+    position: sticky;
+    top: 40px;
+  }
+}

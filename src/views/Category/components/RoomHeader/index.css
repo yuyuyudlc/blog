@@ -1,5 +1,9 @@
 .room-header {
-  margin-bottom: 64px;
+  margin-bottom: 48px;
+}
+
+.category-view-photos .room-header {
+  margin-bottom: 40px;
 }
 
 .room-header-back {
@@ -11,8 +15,8 @@
 }
 
 .room-header-title {
-  margin: 24px 0 4px;
-  font-size: clamp(1.5rem, 3.6vw, 1.875rem);
+  margin: 20px 0 4px;
+  font-size: clamp(1.5rem, 2.8vw, 1.875rem);
   font-weight: 500;
   line-height: 1.4;
 }

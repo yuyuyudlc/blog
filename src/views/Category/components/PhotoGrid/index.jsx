@@ -13,7 +13,7 @@ export default function PhotoGrid({ photos }) {
   }
 
   return (
-    <ol className="photo-grid wide">
+    <ol className="photo-grid">
       {photos.map((photo, index) => (
         <li key={photo.slug}>
           <Link href={`/posts/${photo.slug}`} className="photo-grid-item" aria-label={photo.title}>

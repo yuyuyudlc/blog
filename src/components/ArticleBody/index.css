@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Prose — a printed page: Song serif, ~36 characters a line, 1.9 leading
+   Prose — a printed page: ~40 characters a line, 1.9 leading
    ========================================================================== */
 
 .article-body {
@@ -160,6 +160,10 @@
 
 .article-body p:has(> img:only-child) {
   margin-top: 2em;
+}
+
+.article-body p:has(> img:only-child) img {
+  margin-inline: auto;
 }
 
 /* An italic line right after an image reads as its caption */

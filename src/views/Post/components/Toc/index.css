@@ -2,17 +2,23 @@
   display: none;
 }
 
-@media (min-width: 1240px) {
+@media (min-width: 960px) {
   .toc {
-    position: fixed;
-    top: 30vh;
-    left: calc(50% - var(--measure) / 2 - 232px);
+    position: sticky;
+    top: 40px;
     display: block;
-    width: 176px;
-    max-height: 60vh;
+    max-height: calc(100vh - 80px);
+    padding-left: 20px;
+    border-left: 1px solid var(--border-color);
     overflow-y: auto;
     scrollbar-width: none;
   }
+}
+
+.toc-title {
+  margin-bottom: 10px;
+  font-size: 0.75rem;
+  color: var(--text-faint);
 }
 
 .toc-list {
@@ -21,9 +27,9 @@
 
 .toc-link {
   display: block;
-  padding: 3px 0;
+  padding: 4px 0;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--text-faint);
   transition: color var(--duration-fast) var(--easing);
@@ -35,5 +41,9 @@
 
 .toc-link:hover,
 .toc-link[aria-current] {
-  color: var(--text-color);
+  color: var(--accent-color);
+}
+
+.toc-link[aria-current] {
+  font-weight: 500;
 }

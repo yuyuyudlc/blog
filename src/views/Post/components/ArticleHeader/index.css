@@ -1,9 +1,9 @@
 .article-header {
-  margin-bottom: 64px;
+  margin-bottom: 48px;
 }
 
 .article-header-title {
-  font-size: clamp(1.625rem, 4vw, 2.125rem);
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0.01em;

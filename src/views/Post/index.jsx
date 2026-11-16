@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { LoopNav } from '@/components';
+import { ArticleBody, LoopNav } from '@/components';
 import { siteConfig } from '@/config/site';
 import { getGiscusConfig } from '@/lib/giscus-config.mjs';
 import { isPhotoCategory } from '@/lib/categories';
@@ -13,7 +13,6 @@ import {
 } from '@/lib/posts';
 import Photo from '@/views/Photo';
 import {
-  ArticleBody,
   ArticleHeader,
   CodeCopy,
   Comments,
@@ -62,20 +61,27 @@ export default async function Post({ params }) {
   }
 
   const { older, newer } = getLoopPosts(slug, getArticles());
+  const hasToc = headings.length > 0;
 
   return (
-    <article className="post-view">
+    <article className={hasToc ? 'post-view post-view-with-toc' : 'post-view'}>
       <ArticleHeader post={post} category={category} readingTime={estimateReadingTime(content)} />
-      <Toc headings={headings} />
-      <ArticleBody html={contentHtml} />
 
-      {post.tags.length > 0 && (
-        <p className="post-view-tags meta">
-          {post.tags.map((tag) => (
-            <span key={tag}>#{tag}</span>
-          ))}
-        </p>
-      )}
+      <div className="post-view-layout">
+        <div className="post-view-main">
+          <ArticleBody html={contentHtml} />
+
+          {post.tags.length > 0 && (
+            <p className="post-view-tags meta">
+              {post.tags.map((tag) => (
+                <span key={tag}>#{tag}</span>
+              ))}
+            </p>
+          )}
+        </div>
+
+        <Toc headings={headings} />
+      </div>
 
       <LoopNav older={older} newer={newer} />
       <Comments config={getGiscusConfig()} />

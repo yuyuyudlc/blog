@@ -1,5 +1,5 @@
 .home-intro {
-  margin-bottom: 96px;
+  margin-bottom: 56px;
 }
 
 .home-intro-lead {
@@ -7,7 +7,7 @@
 }
 
 .home-intro-title {
-  font-size: clamp(1.5rem, 3.6vw, 1.875rem);
+  font-size: clamp(1.5rem, 2.8vw, 1.875rem);
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.02em;
@@ -15,6 +15,6 @@
 
 @media (max-width: 640px) {
   .home-intro {
-    margin-bottom: 64px;
+    margin-bottom: 48px;
   }
 }

@@ -19,7 +19,7 @@ export default function Photo({ post, category, contentHtml }) {
     <article className="photo-view">
       <Link href={backHref} className="photo-view-back meta">← {category.label}</Link>
 
-      <div className="photo-view-stage wide">
+      <div className="photo-view-stage">
         <figure className="photo-view-figure">
           <a href={post.coverImage} className="photo-view-original" title="查看原图">
             <Image

@@ -96,10 +96,9 @@ button {
   text-decoration-color: currentColor;
 }
 
-/* Lets a block (photos) break out of the narrow text column to a wider,
-   still centred measure. Negative margins keep it in normal flow. */
+/* Keeps photo/gallery blocks aligned to the wider container measure */
 .wide {
-  margin-inline: calc((100% - min(var(--wide), 100vw - var(--gutter) * 2)) / 2);
+  width: 100%;
 }
 
 kbd {

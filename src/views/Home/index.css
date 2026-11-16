@@ -2,3 +2,19 @@
   display: flex;
   flex-direction: column;
 }
+
+.home-view-first,
+.home-view-paged {
+  width: min(100%, var(--measure));
+  margin-inline: auto;
+}
+
+.home-view-rooms {
+  margin-bottom: 64px;
+}
+
+@media (max-width: 640px) {
+  .home-view-rooms {
+    margin-bottom: 56px;
+  }
+}

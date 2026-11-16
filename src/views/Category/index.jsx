@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation';
-import { Pagination, PostList } from '@/components';
+import { Pagination, PostList, Rooms } from '@/components';
 import { siteConfig } from '@/config/site';
 import { isPhotoCategory } from '@/lib/categories';
 import { paginatePosts } from '@/lib/post-pagination.mjs';
-import { getAllPosts, getCategoryBySlug } from '@/lib/posts';
+import { getAllPosts, getCategoryBySlug, getCategoryStats } from '@/lib/posts';
 import { PhotoGrid, RoomHeader } from './components';
 import './index.css';
 
@@ -41,19 +41,26 @@ export default async function Category({ params, searchParams }) {
     notFound();
   }
 
+  const allPosts = getAllPosts();
   const isPhotos = isPhotoCategory(category);
-  const posts = getAllPosts().filter((post) => post.category === category.label);
+  const posts = allPosts.filter((post) => post.category === category.label);
   const page = paginatePosts(posts, query.page, isPhotos ? PHOTOS_PER_PAGE : undefined);
 
   return (
-    <div className="category-view">
-      <RoomHeader category={category} count={posts.length} />
-      {isPhotos ? <PhotoGrid photos={page.posts} /> : <PostList posts={page.posts} />}
-      <Pagination
-        currentPage={page.currentPage}
-        totalPages={page.totalPages}
-        basePath={`/category/${category.slug}`}
-      />
+    <div className={isPhotos ? 'category-view category-view-photos' : 'category-view category-view-articles'}>
+      <div className="category-view-main">
+        <RoomHeader category={category} count={posts.length} />
+        {isPhotos ? <PhotoGrid photos={page.posts} /> : <PostList posts={page.posts} />}
+        <Pagination
+          currentPage={page.currentPage}
+          totalPages={page.totalPages}
+          basePath={`/category/${category.slug}`}
+        />
+      </div>
+
+      {!isPhotos && (
+        <Rooms stats={getCategoryStats(allPosts)} activeSlug={category.slug} className="category-view-rooms" />
+      )}
     </div>
   );
 }

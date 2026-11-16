@@ -13,14 +13,16 @@ export default function NotFound() {
         <InfiniteRoom layers={9} />
       </div>
 
-      <p className="meta">404</p>
-      <h1 className="not-found-title">页面不存在。</h1>
-      <p className="not-found-lead">你走进了一个不存在的四叠半——不过每个房间都通往另一个房间。</p>
+      <div className="not-found-copy">
+        <p className="meta">404</p>
+        <h1 className="not-found-title">页面不存在。</h1>
+        <p className="not-found-lead">你走进了一个不存在的四叠半——不过每个房间都通往另一个房间。</p>
 
-      <p className="not-found-actions">
-        <Link href="/" className="text-link">回到首页</Link>
-        <RandomPostButton slugs={slugs} />
-      </p>
+        <p className="not-found-actions">
+          <Link href="/" className="text-link">回到首页</Link>
+          <RandomPostButton slugs={slugs} />
+        </p>
+      </div>
     </section>
   );
 }

@@ -1,4 +1,9 @@
+.photo-view {
+  width: 100%;
+}
+
 .photo-view-back {
+  display: inline-block;
   transition: color var(--duration-fast) var(--easing);
 }
 
@@ -6,12 +11,11 @@
   color: var(--accent-color);
 }
 
-/* Centres the figure across the wide measure, even when it is wider than
-   the text column it sits in. */
+/* Centres the figure across the full gallery container. */
 .photo-view-stage {
   display: flex;
   justify-content: center;
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
 /* A table shrinks to the photo's width, so the caption below lines up
@@ -30,8 +34,8 @@
   display: block;
   width: auto;
   height: auto;
-  max-width: min(var(--wide), calc(100vw - var(--gutter) * 2));
-  max-height: 82vh;
+  max-width: min(var(--container), calc(100vw - var(--gutter) * 2));
+  max-height: 78vh;
 }
 
 .photo-view-caption {

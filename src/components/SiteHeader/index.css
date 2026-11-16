@@ -1,9 +1,9 @@
 .site-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--gutter);
-  padding-top: 40px;
+  padding-top: 36px;
 }
 
 .site-header-name {
@@ -18,7 +18,7 @@
 .site-header-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 
 .site-header-link {

@@ -1,14 +1,19 @@
+.not-found-view {
+  width: min(100%, var(--measure));
+  margin-inline: auto;
+}
+
 .not-found-room {
   position: relative;
-  width: min(100%, 320px);
+  width: min(100%, 300px);
   aspect-ratio: 1;
-  margin-bottom: 64px;
+  margin-bottom: 48px;
   overflow: hidden;
 }
 
 .not-found-title {
   margin: 8px 0 8px;
-  font-size: clamp(1.375rem, 3.6vw, 1.625rem);
+  font-size: clamp(1.375rem, 2.8vw, 1.625rem);
   font-weight: 500;
   line-height: 1.5;
 }
@@ -22,4 +27,18 @@
   flex-wrap: wrap;
   gap: 8px 32px;
   margin-top: 32px;
+}
+
+@media (min-width: 760px) {
+  .not-found-view {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: center;
+    gap: 56px;
+    width: min(100%, 52rem);
+  }
+
+  .not-found-room {
+    margin-bottom: 0;
+  }
 }

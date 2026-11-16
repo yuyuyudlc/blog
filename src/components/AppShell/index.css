@@ -1,7 +1,7 @@
 .app {
   display: flex;
   flex-direction: column;
-  width: min(100%, calc(var(--measure) + var(--gutter) * 2));
+  width: min(100%, calc(var(--container) + var(--gutter) * 2));
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
@@ -10,11 +10,11 @@
 
 .app-main {
   flex: 1 0 auto;
-  padding: 12vh 0 16vh;
+  padding: clamp(48px, 7vh, 76px) 0 clamp(72px, 10vh, 112px);
 }
 
 @media (max-width: 640px) {
   .app-main {
-    padding: 56px 0 96px;
+    padding: 48px 0 88px;
   }
 }

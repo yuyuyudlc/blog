@@ -42,22 +42,25 @@ export default function Toc({ headings }) {
   if (!headings.length) return null;
 
   return (
-    <nav className="toc" aria-label="文章目录">
-      <ol className="toc-list">
-        {headings.map((heading) => (
-          <li key={heading.id}>
-            <a
-              href={`#${heading.id}`}
-              className="toc-link"
-              data-depth={heading.depth}
-              aria-current={activeId === heading.id ? 'location' : undefined}
-              onClick={() => setActiveId(heading.id)}
-            >
-              {heading.text}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <aside className="toc" aria-label="文章目录">
+      <p className="toc-title meta">目录</p>
+      <nav>
+        <ol className="toc-list">
+          {headings.map((heading) => (
+            <li key={heading.id}>
+              <a
+                href={`#${heading.id}`}
+                className="toc-link"
+                data-depth={heading.depth}
+                aria-current={activeId === heading.id ? 'location' : undefined}
+                onClick={() => setActiveId(heading.id)}
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
   );
 }
