@@ -7,6 +7,15 @@ import './index.css';
 export const metadata = {
   title: `归档 | ${siteConfig.name}`,
   description: `${siteConfig.name} 的全部文章。`,
+  alternates: {
+    canonical: '/archive',
+  },
+  openGraph: {
+    type: 'website',
+    url: '/archive',
+    title: `归档 | ${siteConfig.name}`,
+    description: `${siteConfig.name} 的全部文章。`,
+  },
 };
 
 function groupPostsByYear(posts) {

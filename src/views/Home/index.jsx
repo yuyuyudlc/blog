@@ -1,8 +1,17 @@
 import { Pagination, PostList, Rooms } from '@/components';
+import { siteConfig } from '@/config/site';
 import { paginatePosts } from '@/lib/post-pagination.mjs';
 import { getAllPosts, getArticles, getCategoryStats } from '@/lib/posts';
 import { Intro } from './components';
 import './index.css';
+
+export const metadata = {
+  title: siteConfig.title,
+  description: siteConfig.description,
+  alternates: {
+    canonical: '/',
+  },
+};
 
 export default async function Home({ searchParams }) {
   const query = await searchParams;

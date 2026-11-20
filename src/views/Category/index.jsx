@@ -26,9 +26,24 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const title = `${category.label} | ${siteConfig.name}`;
+  const description = isPhotoCategory(category)
+    ? `${siteConfig.name} · 摄影与照片记录。`
+    : `${siteConfig.name} · ${category.label}分类下的文章。`;
+  const canonical = `/category/${category.slug}`;
+
   return {
-    title: `${category.label} | ${siteConfig.name}`,
-    description: `${siteConfig.name} · ${category.label}分类下的文章。`,
+    title,
+    description,
+    alternates: {
+      canonical,
+    },
+    openGraph: {
+      type: 'website',
+      url: canonical,
+      title,
+      description,
+    },
   };
 }
 

@@ -1,8 +1,10 @@
 export const siteConfig = {
+  url: "https://www.8m2blog.com",
   name: "四叠半日志",
   title: "四叠半日志",
-  description: "在无数次的试错中抵达彼端",
+  description: "yuyuyudlc 的个人技术博客「四叠半日志」，记录前端、后端、AI 开发实践、工具折腾、生活随记与摄影。在无数次的试错中抵达彼端。",
   tagline: "在无数次的试错中抵达彼端",
+  keywords: ["四叠半日志", "8m2blog", "yuyuyudlc", "技术博客", "前端", "后端", "AI", "随记"],
   // One plain sentence on the home page: who writes here and about what.
   // Left empty for now; nothing is rendered while it is empty.
   intro: "",

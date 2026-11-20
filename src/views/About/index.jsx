@@ -9,6 +9,15 @@ import './index.css';
 export const metadata = {
   title: `关于 | ${siteConfig.name}`,
   description: `关于 ${siteConfig.author} 与 ${siteConfig.name}。`,
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    type: 'profile',
+    url: '/about',
+    title: `关于 | ${siteConfig.name}`,
+    description: `关于 ${siteConfig.author} 与 ${siteConfig.name}。`,
+  },
 };
 
 export default function About() {
